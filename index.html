@@ -251,7 +251,7 @@ const carFront = ctex(128, 144, (g, w, h) => {
   g.fillStyle = '#fff6c8'; g.beginPath(); g.arc(24, 116, 8, 0, 7); g.arc(104, 116, 8, 0, 7); g.fill();
   g.fillStyle = '#2a2a2a'; g.fillRect(0, 130, w, 14);
 });
-const carMats = [lam(0xffffff, {map:carSide}), lam(0xffffff, {map:carSide}), lam('#dedad2'), lam('#222'), lam(0xffffff, {map:carFront}), lam(0xffffff, {map:carFront})];
+const carMats = [lam(0xffffff, {map:carSide}), lam(0xffffff, {map:carSide}), lam('#7d848b'), lam('#222'), lam(0xffffff, {map:carFront}), lam(0xffffff, {map:carFront})];
 const carGeo = new T.BoxGeometry(2.0, 2.65, 12);
 const orangeStripe = lam(0xffffff, {map:stripes('#ff6a00', '#ffffff')});
 const yellowStripe = lam(0xffffff, {map:stripes('#ffd200', '#1a1a1a')});
@@ -263,7 +263,9 @@ function makeCar() {
   g.add(at(new T.Mesh(carGeo, carMats), 0, 0.35 + 1.325, 0));
   g.add(at(box(1.7, 0.35, 11.4, mat('#1b1b1b')), 0, 0.2, 0));
   const pan = at(box(0.06, 0.06, 3.2, mat('#222')), 0, 4.2, -2.5); pan.rotation.x = -0.45; g.add(pan);
-  g.add(at(box(1.0, 0.25, 2.4, mat('#9a9a9a')), 0, 3.12, 1.5));
+  g.add(at(box(1.0, 0.25, 2.4, mat('#b9bec4')), 0, 3.12, 1.5));
+  g.add(at(box(1.0, 0.25, 2.0, mat('#b9bec4')), 0, 3.12, -3.5));
+  for (const s of [-0.9, 0.9]) g.add(at(box(0.08, 0.06, 12, mat('#c8102e')), s, 3.02, 0));
   return g;
 }
 function makeRamp() {
